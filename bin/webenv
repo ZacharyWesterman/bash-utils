@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Install or activate EMSDK for compiling programs to webassembly.
+
+set -e
+
+if [ ! -d ~/.emsdk ]; then
+    echo >&2 'Installing EMSDK...'
+    mkdir ~/.emsdk
+    git -C ~/.emsdk clone https://github.com/emscripten-core/emsdk.git
+    ~/.emsdk/emsdk/emsdk install latest
+    ~/.emsdk/emsdk/emsdk activate latest
+fi
+
+#Create a new shell for the emsdk env
+
+bash --rcfile <(echo '. ~/.bashrc
+export PS1="(emsdk) $PS1"
+EMSDK_QUIET=1 source ~/.emsdk/emsdk/emsdk_env.sh
+alias deactivate="exit"
+echo -e "\e[34mVirtual environment active. To return to previous environment, press Ctrl-D, or type \`deactivate\` or \`exit\`.\e[0m"
+')
