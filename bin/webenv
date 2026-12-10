@@ -11,11 +11,13 @@ if [ ! -d ~/.emsdk ]; then
     ~/.emsdk/emsdk/emsdk activate latest
 fi
 
-#Create a new shell for the emsdk env
+# Set what should be displayed when the virtualenv becomes active.
+args='echo -e "\e[34mVirtual environment active. To return to previous environment, press Ctrl-D, or type \`deactivate\` or \`exit\`.\e[0m"'
+[ $# -gt 0 ] && args="$*; exit \$?"
 
+#Create a new shell for the emsdk env
 bash --rcfile <(echo '. ~/.bashrc
 export PS1="(emsdk) $PS1"
 EMSDK_QUIET=1 source ~/.emsdk/emsdk/emsdk_env.sh
 alias deactivate="exit"
-echo -e "\e[34mVirtual environment active. To return to previous environment, press Ctrl-D, or type \`deactivate\` or \`exit\`.\e[0m"
-')
+'"$args")
