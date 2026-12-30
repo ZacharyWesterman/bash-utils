@@ -11,16 +11,15 @@ tmux split-window -h
 tmux split-window -v
 tmux select-pane -L
 tmux split-window -v
+tmux split-window -v
 
 # Run commands on respective panes
-tmux select-pane -t 3
-tmux send-keys -t 3 "ssh -t daedalus '$cmd' && exit" Enter
-tmux select-pane -t 0
-tmux send-keys -t 0 "ssh -t tartarus '$cmd' && exit" Enter
-tmux select-pane -t 1
-tmux send-keys -t 1 "ssh -t hugen '$cmd' && exit" Enter
-tmux select-pane -t 2
-tmux send-keys -t 2 "ssh -t munen '$cmd' && exit" Enter
+n=0
+for i in daedalus tartarus hugen munen tycho; do
+	tmux select-pane -t $n
+	tmux send-keys -t $n "ssh -oConnectTimeout=8 -t $i '$cmd'; exit" Enter
+	n=$((n+1))
+done
 
 # Synchronize panes so user can input sudoers password
 tmux setw synchronize-panes on
